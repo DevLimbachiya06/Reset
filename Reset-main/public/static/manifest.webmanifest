@@ -1,0 +1,18 @@
+{
+  "name": "Campus Reset Planner",
+  "short_name": "Campus Reset",
+  "description": "A phone-first student day planner that works offline.",
+  "start_url": "/#myday",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#071923",
+  "theme_color": "#071923",
+  "icons": [
+    {
+      "src": "/icons/app.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
