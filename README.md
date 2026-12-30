@@ -15,6 +15,23 @@ npm test           # 29 unit tests
 
 Open the app in a browser. Open it as a page, not as a file, because the browser needs the server to load the ES modules.
 
+## Deploy to Cloudflare Pages
+
+The app is fully static. No build step or server runtime is required.
+
+In Cloudflare Dashboard:
+
+1. Open **Workers & Pages** > **Create** > **Pages** > **Import a repository**.
+2. Select `DevLimbachiya06/Reset`.
+3. Use these settings:
+   - Production branch: `main`
+   - Build command: leave blank
+   - Build output directory: `public`
+   - Root directory: `/`
+4. Save and deploy.
+
+Cloudflare will assign a `*.pages.dev` URL. A custom domain can be attached from the project's **Custom domains** page after the first deployment.
+
 ## What it does
 
 | Board idea | Where it lives |
