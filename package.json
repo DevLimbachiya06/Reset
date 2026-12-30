@@ -1,0 +1,14 @@
+{
+  "name": "campus-reset-planner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Timetable optimisation, break planning and live campus availability for students.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
