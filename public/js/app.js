@@ -1,3 +1,4 @@
+import '@fontsource-variable/archivo';
 import { DEFAULT_ENROLLMENT, DAY_END, FACILITIES, FEED_SEED, ROOMS, SESSIONS } from './core/data.js';
 import { createSimulatedFeed, forecast, liveOccupancy } from './core/forecast.js';
 import { createCheckinLog } from './core/checkins.js';
@@ -49,6 +50,8 @@ const storage = (() => {
 let storageWarning = storage
   ? ''
   : 'Browser storage is unavailable. Changes will last only until this page is closed.';
+let transitionToken = 0;
+let introTimer = 0;
 
 function isValidSession(session) {
   return Boolean(
@@ -670,11 +673,12 @@ function updateLive() {
   ).join('');
 }
 
-function render() {
+function render(animatePage = false) {
   renderTabs();
   updateThemeButton();
   updateConnection();
   const main = $('#main');
+  main.classList.remove('page-transition');
   if (state.tab === 'live') {
     if (!$('#facility-list')) main.innerHTML = renderLive();
     updateLive();
@@ -682,6 +686,17 @@ function render() {
     main.innerHTML = state.tab === 'campus' ? renderCampus() : renderMyDay();
   }
   renderActionDock();
+  if (animatePage) {
+    const token = ++transitionToken;
+    document.body.classList.add('route-transition');
+    void main.offsetWidth;
+    main.classList.add('page-transition');
+    setTimeout(() => {
+      if (token !== transitionToken) return;
+      main.classList.remove('page-transition');
+      document.body.classList.remove('route-transition');
+    }, 720);
+  }
 }
 
 function goToTab(tab) {
@@ -691,8 +706,43 @@ function goToTab(tab) {
 
 function setTabFromHash() {
   const hash = location.hash.slice(1);
+  const previousTab = state.tab;
   state.tab = TABS.some(([id]) => id === hash) ? hash : 'myday';
-  render();
+  render(previousTab !== state.tab);
+}
+
+function finishIntro() {
+  if (!document.body.classList.contains('intro-active')) return;
+  clearTimeout(introTimer);
+  document.body.classList.add('intro-exiting');
+  try {
+    sessionStorage.setItem('crp.intro-seen', '1');
+  } catch (error) {
+    console.error('Intro preference could not be saved.', error);
+  }
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(() => {
+    document.querySelectorAll('.site, main, .action-dock, .bottom-nav').forEach((element) => {
+      element.inert = false;
+    });
+    document.body.classList.remove('intro-active', 'intro-exiting', 'intro-pending');
+  }, reducedMotion ? 0 : 980);
+}
+
+function startIntro() {
+  try {
+    if (sessionStorage.getItem('crp.intro-seen') === '1') {
+      document.body.classList.remove('intro-pending');
+      return;
+    }
+  } catch (error) {
+    console.error('Intro preference could not be read.', error);
+  }
+  document.querySelectorAll('.site, main, .action-dock, .bottom-nav').forEach((element) => {
+    element.inert = true;
+  });
+  document.body.classList.add('intro-active');
+  introTimer = setTimeout(finishIntro, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1480);
 }
 
 function exportCampus() {
@@ -1086,6 +1136,9 @@ document.addEventListener('focusout', () => {
 });
 
 window.addEventListener('hashchange', setTabFromHash);
+document.addEventListener('click', (event) => {
+  if (event.target.closest('[data-action="skip-intro"]')) finishIntro();
+});
 
 try {
   const savedTheme = storage?.getItem(KEYS.theme);
@@ -1095,6 +1148,7 @@ try {
 }
 
 setTabFromHash();
+startIntro();
 updateConnection();
 void setupOfflineSupport();
 setInterval(() => {

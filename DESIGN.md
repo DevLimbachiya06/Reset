@@ -2,44 +2,37 @@
 
 ## Direction
 
-**Student Day Planner** makes the next class and the time between classes easy to scan. It uses familiar planner patterns: a direct page title, a quiet next-class summary, a clear break callout, and a simple schedule list. The visual treatment stays light and calm without hiding the app's planning and campus tools.
+Campus Reset is a **quietly futuristic campus cockpit**: atmospheric, precise, and built to make the shape of a student's day easy to scan. A dark botanical canvas, acid-lime signal color, subtle coordinate grid, glass-like navigation, and confident type give the planner a distinct identity without obscuring schedules or status. Two translucent student-pass motifs hover quietly behind the page content.
 
-## Color
+The opening sequence frames the app as a live workspace: a miniature planner window arrives, expands toward the viewer, and reveals the app. It plays once per browser tab session and can be skipped. Page changes use a short full-content perspective transition; ordinary edits and live facility refreshes do not.
+
+## Color and type
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| Canvas | `#F2F5F8` | `#111922` | Main ground |
-| Surface | `#FFFFFF` | `#18232E` | Header, controls, navigation |
-| Ink | `#142B40` | `#EDF3F8` | Primary text |
-| Muted | `#5D7180` | `#B4C3CE` | Metadata and supporting text |
-| Rule | `#CCD6DF` | `#435361` | Schedule and section dividers |
-| Cobalt | `#245DD8` | `#82AAFF` | Primary actions, links, and open-break rule |
-| Success | `#17643B` | `#8CD8A8` | Available and resolved states |
-| Warning | `#805000` | `#FFD17A` | Incomplete or cautionary states |
-| Danger | `#A52924` | `#FF9A91` | Conflicts and errors |
+| Canvas | `#EDF2EB` | `#091311` | Atmospheric page ground |
+| Surface | `#F7FAF4` | `#101D19` | Header, panels, controls |
+| Ink | `#13231F` | `#EDF5E9` | Primary text |
+| Muted | `#61716A` | `#9AAEA1` | Supporting text and metadata |
+| Rule | `#CBD6CC` | `#293D34` | Dividers and outlines |
+| Signal lime | `#B9ED50` | `#C1F35B` | Primary actions, active state, schedule time |
+| Success | `#28714D` | `#8DE0AD` | Available and resolved states |
+| Warning | `#92610C` | `#F3C76C` | Incomplete or cautionary states |
+| Danger | `#B3433E` | `#FF958D` | Conflicts and errors |
 
-The light theme is the reference presentation; theme preference still follows the device until a student chooses a preference. Semantic colors identify status and never act as its only signal.
+Archivo Variable is used for the interface. Tabular numerals remain enabled for times, enrollment counts, and occupancy values. Semantic status colors never act as their only signal.
 
-## Type and layout
+## Layout and components
 
-- **Interface:** Avenir Next with Segoe UI and sans-serif fallbacks; use one familiar family across headings, controls, and schedule data.
-- **Numerals:** tabular figures for times, enrollment counts, and occupancy values.
-- **Scale:** 11–12px metadata, 13–14px supporting copy, 16px controls/body, 18px section headings, and a 29px mobile page title.
-- **Layout:** 4px/8px spacing increments. Mobile content uses 16–20px side insets and an aligned time/course schedule.
-- **Rules:** 1px neutral dividers organize class and facility rows. The next-class summary uses open space and top/bottom rules rather than a colored card.
-- **Breaks:** an open cobalt rule leads into a concise duration and purpose, such as “60 min open for a meal.”
-- **Corners:** 4px for controls; avoid decorative rounded-card systems.
-- **Safe areas:** viewport-fit shell and `env(safe-area-inset-*)` padding for the header, content, and bottom navigation.
-
-## Navigation and actions
-
-Today, Timetable, and Campus are the three primary destinations. On narrow screens, a safe-area-aware bottom bar keeps each destination at least 48px high. Today optimization and timetable import remain reachable in a bottom action dock; the dock and navigation hide while a text field is focused. Wider screens use top navigation and in-flow primary actions.
-
-Buttons, links, inputs, selects, and navigation controls have a minimum 48px target. Focus uses a visible cobalt outline. The next class appears once as the focus summary; later classes follow it in the schedule, while earlier classes remain available in a disclosure.
+- A responsive, centered workspace pairs a translucent sticky header with generous content spacing and a safe-area-aware mobile navigation dock.
+- The next/current class is the primary focus panel; time, room, and course details remain clear in both themes.
+- Timelines and facility rows use strong alignment and fine dividers, while related sections use restrained rounded surfaces.
+- Lime is reserved for active navigation, important times, and primary actions. Ambient grid and glow effects stay low-contrast behind content.
+- Touch and focus targets stay at least 44–48px. Visible focus outlines, semantic status text, and the skip-to-content link are preserved.
 
 ## Motion and state
 
-Use motion only for control feedback and meaningful state transitions. `prefers-reduced-motion` removes authored movement.
+The intro window zooms into the planner and gives way to the live app. Today, Timetable, and Campus transitions move the whole content surface with a brief depth-and-focus effect. Motion is skipped or reduced when `prefers-reduced-motion` is enabled. Skip intro remains available during the sequence.
 
 Import has reading, error, empty, warning, editable-review, and save states. The student confirms before the current timetable is replaced. Empty schedule and no-class states each provide a clear next action. Storage errors explain that the current visit may not persist and offer CSV export as recovery. Offline readiness is reported explicitly; facility readings remain labeled as simulated.
 

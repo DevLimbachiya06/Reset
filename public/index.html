@@ -12,7 +12,41 @@
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/js/app.js" defer></script>
 </head>
-<body>
+<body class="intro-pending">
+  <div class="intro-screen" id="intro-screen" role="dialog" aria-modal="true" aria-label="Campus Reset loading">
+    <div class="intro-orbit intro-orbit--one" aria-hidden="true"></div>
+    <div class="intro-orbit intro-orbit--two" aria-hidden="true"></div>
+    <div class="intro-window" aria-hidden="true">
+      <div class="intro-window-bar">
+        <span class="intro-window-dots"><i></i><i></i><i></i></span>
+        <span>YOUR DAY, REIMAGINED</span>
+        <span class="intro-window-live">LIVE</span>
+      </div>
+      <div class="intro-window-body">
+        <div class="intro-window-rail"><b></b><b></b><b></b></div>
+        <div class="intro-window-content">
+          <span class="intro-window-kicker">CAMPUS RESET / 01</span>
+          <span class="intro-window-title">Make room<br>for what matters.</span>
+          <div class="intro-window-cards"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="intro-caption">
+      <span class="intro-wordmark">CAMPUS<span>RESET</span></span>
+      <span class="intro-loading"><i></i> Preparing your space</span>
+    </div>
+    <button class="intro-skip" type="button" data-action="skip-intro">Skip intro <span aria-hidden="true">↗</span></button>
+  </div>
+  <div class="ambient-id-cards" aria-hidden="true">
+    <div class="ambient-id-card ambient-id-card--one">
+      <div class="ambient-id-top"><span class="ambient-id-mark">CR</span><span>STUDENT PASS</span><span class="ambient-id-chip"></span></div>
+      <div class="ambient-id-body"><span class="ambient-id-avatar"></span><span class="ambient-id-details"><b>CAMPUS RESET</b><i></i><i></i><small>ACTIVE · 2026</small></span></div>
+    </div>
+    <div class="ambient-id-card ambient-id-card--two">
+      <div class="ambient-id-top"><span class="ambient-id-mark">CR</span><span>DAY ACCESS</span><span class="ambient-id-chip"></span></div>
+      <div class="ambient-id-body"><span class="ambient-id-avatar"></span><span class="ambient-id-details"><b>STUDENT MEMBER</b><i></i><i></i><small>RESET / CAMPUS</small></span></div>
+    </div>
+  </div>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site">
