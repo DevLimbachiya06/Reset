@@ -1,135 +1,74 @@
 # Campus Reset Planner
 
-A scheduling and optimisation tool for students with back-to-back classes, plus a campus companion dashboard that shows live availability and a two-hour forecast for campus facilities.
+A phone-first planner for class schedules, useful breaks, and campus facilities. Timetables and check-ins stay in the browser; the app has no account backend or cross-device sync.
 
-It came out of the "How might we help students with back-to-back classes find time to rest, eat and reset?" brainstorm. The features below map to the board.
+## Run locally
 
-## Run it
-
-Requires Node.js 18 or newer. There are no dependencies to install.
+Requires Node.js 22.13 or newer.
 
 ```bash
-npm start          # http://localhost:3000  (set PORT to change it)
-npm test           # 29 unit tests
+npm install
+npm start          # http://127.0.0.1:3000
+npm test           # node:test suites
+npm run build      # production files in dist/
+npm run preview    # serve the production build at http://127.0.0.1:3000
 ```
 
-Open the app in a browser. Open it as a page, not as a file, because the browser needs the server to load the ES modules.
+Open the app through the local server, not as a `file://` page. The start and build scripts prepare local Tesseract OCR assets under the ignored `public/static/ocr/` directory.
 
 ## Deploy to Cloudflare Pages
 
-The app is fully static. No build step or server runtime is required.
+In the Cloudflare dashboard, create a Pages project from `DevLimbachiya06/Reset` and configure:
 
-In Cloudflare Dashboard:
-
-1. Open **Workers & Pages** > **Create** > **Pages** > **Import a repository**.
-2. Select `DevLimbachiya06/Reset`.
-3. Use these settings:
-   - Production branch: `main`
-   - Build command: leave blank
-   - Build output directory: `public`
-   - Root directory: `/`
-4. Save and deploy.
-
-Cloudflare will assign a `*.pages.dev` URL. A custom domain can be attached from the project's **Custom domains** page after the first deployment.
-
-## What it does
-
-| Board idea | Where it lives |
+| Setting | Value |
 |---|---|
-| Better timetable planning | **Campus timetable** shows room clashes, over-capacity classes and room-type mismatches. **Assign rooms** fixes them. |
-| Longer breaks between classes | **My day** shows every gap, marks back-to-back classes and fatigue risk (three or more in a row). **Optimise my day** moves flexible classes later to make a 15-minute break, only where the rest of the day and a room still work. |
-| Food, nap pods, short breaks | **Reset windows** recommend the least busy suitable spot for each gap. Short gaps get rest spaces. Meal-length gaps may get food. |
-| Reminders and notifications | **Set reminders** schedules a notification five minutes before each break. |
-| Smart schedule app and class timing coordination | Timetable import and export as CSV, and the day optimiser. Classes marked fixed never move. |
-| Live campus availability | **Live campus** shows each facility's occupancy, colour-coded by level. |
-| Smart check-ins | Check in and out of a facility. Check-ins add to the reading and expire after 90 minutes if not closed. |
-| Forecasting | Each facility has a two-hour forecast. It starts at what is observed now and drifts back to the typical curve. |
-| Simulated campus feeds | A seeded simulated feed stands in for sensors. It is deterministic, so the same time always gives the same reading. |
+| Production branch | `main` |
+| Root directory | `/` |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Environment variable | `NODE_VERSION=22.13.0` |
 
-Not built: the board's "mental health support" idea. This tool is about scheduling and facility availability, and it does not provide health advice.
+Deploy after the first build completes. Cloudflare serves the static app, manifest, offline worker, and locally bundled parsing/OCR assets. No application server or environment secrets are required.
 
-## How the logic works
+## Main screens
 
-**Time** is stored as minutes since midnight. Intervals are half-open, so a class ending at 10:00 and one starting at 10:00 do not overlap.
+- **Today** shows the next class, the student's selected classes, break windows, optional reminders, and an optimizer for flexible classes.
+- **Timetable** checks room conflicts, capacity, and room type. It supports CSV export and import from CSV, PDF, DOCX, and legacy DOC.
+- **Campus** shows facility occupancy and a two-hour forecast from a deterministic simulated feed. Check-ins are self-reported and stored locally; this is not a verified live sensor feed.
 
-**Gap classes** for the gap between two classes:
+The sample timetable contains deliberate room and schedule problems so the analysis and optimizer can be explored without importing a file.
 
-| Gap | Kind |
-|---|---|
-| Below 15 min | back-to-back |
-| 15 to 44 min | reset window |
-| 45 min or more | meal window |
-| Negative (overlap) | clash |
+## Import and privacy
 
-**Campus room assignment** is greedy by start time. Each class keeps its current room if that room still fits. Otherwise it takes the smallest free room of the right type that fits. Classes that cannot be placed are reported, not hidden. The method is fast and explainable, but it is not guaranteed to find the best possible assignment for every timetable.
+PDF, DOCX, and legacy DOC files are parsed in a same-origin browser worker. Scanned PDF pages and embedded document images can be read with the bundled English OCR model. Parsing and OCR are performed on the device; timetable files are not uploaded.
 
-**Day optimiser.** Walks the student's classes in order. Where a gap is under 15 minutes, it tries to move a flexible class later, up to 15 minutes. A move is accepted only if:
+The import screen shows detected classes, errors, and extraction warnings. Review and edit the rows before choosing **Save timetable on this device**; that action replaces the current timetable. An unknown enrollment count remains unknown, and an unrecognized room is not matched to a guessed room.
 
-1. the movement is within the limit,
-2. the rest of the day can still be placed within its own limits (checked by simulating the cascade),
-3. the class has a free room of the right type at the new time, and
-4. the class ends before the end-of-day cut-off.
+The service worker precaches the production app shell and local OCR assets. After the first complete visit and cache installation, the planner can open without a network connection. The app displays whether offline installation is ready. Timetables, class selections, theme preference, and check-ins use this browser's local storage. Clearing site data or using another browser removes or separates that data.
 
-Any class that cannot be moved is listed with the reason.
+CSV files use the columns `code,title,start,end,headcount,room,type`; the `flexible` column is optional. The `headcount` column may be blank when the value is unknown. Times accept `HH:MM` or `h:MM AM/PM`; types are `lecture` and `lab`. Bad rows are reported with their line number. Exported CSV cells are neutralized against spreadsheet formula execution.
 
-**Forecast.** Expected occupancy is a base level plus Gaussian peaks for each facility type (food peaks at lunch and dinner, the library peaks late morning and mid-afternoon, and so on). The gap between what is observed now and what is expected is carried forward and fades with a 45-minute time constant.
+## Behavior and limits
 
-## Data
-
-Sample rooms, facilities, a timetable and a default enrolment are in `public/js/core/data.js`. The sample timetable includes deliberate problems so you can see the tools work: a room clash, an over-capacity class, a lab in a lecture room, and a fixed class.
-
-**CSV import** needs these columns, in any order: `code,title,start,end,headcount,room,type`. Optional: `flexible` (`yes` or `no`, default `yes`). Times are `HH:MM` or `h:MM AM/PM`. `type` is `lecture` or `lab`. Room names are matched case-insensitively. Bad rows are skipped and reported with their line number.
-
-Exports neutralise spreadsheet formulas, so a value starting with `=`, `+`, `-` or `@` cannot run when the file is opened.
-
-## Connecting a real feed
-
-The app reads occupancy through one method:
-
-```js
-feed.read(facilityId, minutesSinceMidnight) // -> { occupied, capacity }
-```
-
-Replace `createSimulatedFeed(...)` in `public/js/app.js` with an adapter that implements the same method, for example one that calls your gate-sensor or check-in API. The forecast and live views do not need to change.
+- Schedule times are stored as minutes since midnight. Adjacent classes that meet at the same time do not overlap.
+- Gaps under 15 minutes are short breaks; 15–44 minutes are reset windows; gaps of 45 minutes or more are meal windows.
+- Room assignment uses a greedy, explainable heuristic. A class with unknown enrollment keeps a valid existing room, but is not assigned to a different room based on a guessed capacity.
+- The optimizer moves flexible classes later by at most 15 minutes. It does not move fixed classes, and reports when a safe room fit cannot be checked.
+- Facility values are simulated, and check-in counts are self-reported. Forecast accuracy is not validated against campus sensors.
+- Reminders fire only while the page remains open and device time is selected.
+- The app provides scheduling and facility information, not health advice.
 
 ## Project layout
 
-```
-server.js                    zero-dependency static server with a CSP header
+```text
 public/
-  index.html                 shell: tabs, main region, hidden CSV input, toast
-  styles.css                 neutral tokens in light and dark, responsive layout
-  js/app.js                  UI: the three tabs, events, rendering
-  js/core/
-    time.js                  parsing, formatting, interval overlap
-    csv.js                   RFC 4180 parser, safe export, session import
-    scheduler.js             gap analysis, campus analysis, room assignment, day optimiser
-    forecast.js              simulated feed, live occupancy, forecast
-    checkins.js              check-in log with expiry and persistence
-    reset.js                 reset recommendations and reminder timing
-    data.js                  sample data
-tests/                       node:test suites for each core module
+  index.html
+  styles.css
+  js/app.js
+  js/core/                 time, CSV, timetable, scheduling, forecast, check-ins
+  js/workers/              local document parsing and OCR
+  static/                  manifest, icon, Cloudflare headers, generated OCR assets
+scripts/                   local OCR asset preparation
+tests/                     node:test suites for core logic
+vite.config.js             production build and offline worker
 ```
-
-The core modules have no DOM dependency, so they run and test in Node unchanged.
-
-## Privacy and data
-
-Check-ins, enrolment and theme are stored in the browser's `localStorage`. Nothing is sent to a server. Timetables imported from CSV live in memory and are lost on reload, so export them if you want to keep them.
-
-## Limits
-
-- Forecasts come from a simulated feed. Their accuracy is not validated against real campus data.
-- Reminders fire only while the page is open, and only in live-clock mode.
-- Room assignment is a heuristic, as described above.
-- The optimiser moves flexible classes forward only. It never moves a class earlier.
-- Check-in counts are self-reported and are not verified.
-- The app does not account for walking time between rooms and facilities.
-
-## Next steps
-
-1. Connect a real occupancy source behind the feed interface.
-2. Add a server-side store for timetables, so each student's plan survives reloads and can be shared.
-3. Validate the forecast against a few weeks of real readings and tune the curve per facility.
-4. Add walking time between buildings to the reset recommendations.
-5. Add an optional service worker so the app works offline.

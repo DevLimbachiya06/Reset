@@ -13,6 +13,28 @@ test('campus analysis finds the seeded clash and the over-capacity class', () =>
   assert.deepEqual(a.typeMismatch, ['s5']);
 });
 
+test('unknown enrollment counts do not look under-used or affect average room fill', () => {
+  const sessions = [{ ...SESSIONS[0], headcount: null }];
+  const result = analyzeCampus(sessions, ROOMS);
+
+  assert.deepEqual(result.underUsed, []);
+  assert.deepEqual(result.overCapacity, []);
+  assert.equal(result.averageFill, 0);
+});
+
+test('room assignment does not guess capacity when enrollment is unknown', () => {
+  const knownRoom = { ...SESSIONS[0], headcount: null };
+  const unassigned = { ...knownRoom, id: 'unknown-room', roomId: null };
+  const kept = assignRooms([knownRoom], ROOMS);
+  const skipped = assignRooms([unassigned], ROOMS);
+
+  assert.equal(kept.sessions[0].roomId, knownRoom.roomId);
+  assert.deepEqual(kept.unknownEnrollment, []);
+  assert.equal(skipped.sessions[0].roomId, null);
+  assert.deepEqual(skipped.unplaced, [unassigned.id]);
+  assert.deepEqual(skipped.unknownEnrollment, [unassigned.id]);
+});
+
 test('assignRooms removes every clash, capacity problem and type mismatch', () => {
   const r = assignRooms(SESSIONS, ROOMS);
   const a = analyzeCampus(r.sessions, ROOMS);
@@ -68,4 +90,14 @@ test('optimizeDay never moves a class with flexible set to false', () => {
   const sessions = mine().map((s) => (s.id === 's2' ? { ...s, flexible: false } : s));
   const plan = optimizeDay(sessions, SESSIONS, ROOMS, { minBreak: 15, maxShift: 15, dayEnd: DAY_END });
   assert.equal(plan.sessions.find((s) => s.id === 's2').start, 600);
+});
+
+test('optimizeDay does not move a class when unknown enrollment prevents a safe room check', () => {
+  const first = { ...SESSIONS[0], start: 540, end: 600, roomId: 'aud-a' };
+  const second = { ...SESSIONS[1], start: 600, end: 660, headcount: null, roomId: 'lh-110' };
+  const plan = optimizeDay([first, second], [first, second], ROOMS);
+  const suggestion = plan.unresolved.find((item) => item.id === second.id);
+
+  assert.equal(plan.sessions.find((session) => session.id === second.id).start, second.start);
+  assert.match(suggestion.reason, /enrollment is unknown/);
 });

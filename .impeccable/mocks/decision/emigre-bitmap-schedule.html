@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emigre Bitmap Schedule</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:390px;height:844px;overflow:hidden;background:#101215;color:#f7f9fa;font:15px/1.4 "Segoe UI",sans-serif}main{padding:env(safe-area-inset-top) 20px 98px}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 25px;border-bottom:1px solid #44484a}.brand{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}.mode{font-size:11px;color:#d2ff42}.kicker{color:#d2ff42;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:24px}.title{font:700 29px/1.15 "Courier New",monospace;letter-spacing:.02em;margin:8px 0 4px;text-transform:uppercase}.sub{color:#bdc1c3;font-size:14px;margin:0}.next{padding:18px 0 16px;border-top:3px solid #d2ff42;border-bottom:1px solid #45494b;margin-top:20px}.label{font-size:11px;letter-spacing:.12em;color:#d2ff42;text-transform:uppercase}.course{font-size:17px;font-weight:700;margin:7px 0 2px}.room{font-size:13px;color:#bdc1c3}.hero-time{font:700 36px/1 "Courier New",monospace;letter-spacing:.03em;color:#d2ff42;margin:16px 0 10px}.section{display:flex;justify-content:space-between;margin:21px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.08em}.section span{color:#bdc1c3}.row{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;min-height:54px;border-bottom:1px solid #35393b}.row time{font:700 12px "Courier New",monospace;color:#d2ff42}.row b{font-size:13px}.row small{display:block;color:#bdc1c3;font-size:12px}.flag{font-size:10px;color:#101215;background:#d2ff42;padding:3px 6px;font-weight:700;text-transform:uppercase}.bottom{position:absolute;bottom:0;width:390px;display:grid;grid-template-columns:repeat(3,1fr);padding:9px 16px calc(10px + env(safe-area-inset-bottom));background:#0b0c0e;border-top:1px solid #45494b}.nav{min-height:48px;display:grid;place-items:center;color:#bdc1c3;font-size:12px}.nav.active{color:#d2ff42;font-weight:700}.nav b{font-size:17px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand">Campus Reset</div><div class="mode">SAMPLE PLAN · ON DEVICE</div></div>
+  <div class="kicker">Next in your schedule</div>
+  <h1 class="title">CSE 3101</h1>
+  <p class="sub">Operating Systems · Auditorium A</p>
+  <section class="next">
+    <div class="label">09:00 — 10:00</div>
+    <div class="hero-time">09:00</div>
+    <div class="room">One hour · Lecture</div>
+  </section>
+  <div class="section"><strong>Today's schedule</strong><span>5 classes</span></div>
+  <div class="row"><time>10:00</time><div><b>CSE 3104</b><small>Computer Networks</small></div><span class="flag">Next</span></div>
+  <div class="row"><time>11:00</time><div><b>MAT 3102</b><small>Probability and Statistics</small></div><span></span></div>
+  <div class="row"><time>13:00</time><div><b>CSE 3110</b><small>Database Systems</small></div><span></span></div>
+</main>
+<nav class="bottom" aria-label="Primary">
+  <div class="nav"><b>▤</b>Campus</div>
+  <div class="nav active"><b>◷</b>My day</div>
+  <div class="nav"><b>⌖</b>Live campus</div>
+</nav>
+</body>
+</html>

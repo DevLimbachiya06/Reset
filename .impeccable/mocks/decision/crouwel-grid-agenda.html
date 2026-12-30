@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crouwel Grid Agenda</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:390px;height:844px;overflow:hidden;background:#f7f8f9;color:#111316;font:15px/1.4 "Avenir Next","Segoe UI",sans-serif}main{padding:env(safe-area-inset-top) 20px 98px;background-image:linear-gradient(#e9edf0 1px,transparent 1px),linear-gradient(90deg,#e9edf0 1px,transparent 1px);background-size:24px 24px}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 22px}.brand{font-size:12px;letter-spacing:.1em;font-weight:700;text-transform:uppercase}.day{color:#1c62f4;font-size:11px;font-weight:700;letter-spacing:.12em}.title{font-size:41px;line-height:.98;letter-spacing:-.08em;margin:0 0 10px;font-weight:800}.sub{font-size:13px;color:#525c64;margin:0 0 20px}.next{background:#1c62f4;color:#fff;padding:16px}.next-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase}.next-course{font-size:19px;font-weight:700;margin:6px 0 3px}.next-meta{font-size:13px}.time{font:700 18px/1.2 "Courier New",monospace;margin-top:11px}.section{display:flex;justify-content:space-between;padding:18px 0 6px;border-bottom:2px solid #111316;text-transform:uppercase;font-size:12px;letter-spacing:.09em}.entry{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;min-height:58px;border-bottom:1px solid #aeb7bd}.entry time{font:700 12px "Courier New",monospace}.entry b{font-size:13px}.entry small{display:block;color:#525c64;font-size:12px}.index{font-size:11px;color:#1c62f4;font-weight:700}.bottom{position:absolute;bottom:0;width:390px;display:grid;grid-template-columns:repeat(3,1fr);padding:9px 16px calc(10px + env(safe-area-inset-bottom));background:#f7f8f9;border-top:1px solid #aeb7bd}.nav{min-height:48px;display:grid;place-items:center;color:#525c64;font-size:12px}.nav.active{color:#1c62f4;font-weight:700}.nav b{font-size:17px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand">Campus Reset</div><div class="day">WED · PLAN 01</div></div>
+  <h1 class="title">YOUR<br>DAY</h1>
+  <p class="sub">A clear grid for classes, time, and room state.</p>
+  <section class="next">
+    <div class="next-label">Next class</div>
+    <div class="next-course">CSE 3101</div>
+    <div class="next-meta">Operating Systems · Auditorium A</div>
+    <div class="time">09:00 — 10:00</div>
+  </section>
+  <div class="section"><strong>Schedule</strong><span>5 classes</span></div>
+  <div class="entry"><time>10:00</time><div><b>CSE 3104</b><small>Computer Networks</small></div><span class="index">02</span></div>
+  <div class="entry"><time>11:00</time><div><b>MAT 3102</b><small>Probability and Statistics</small></div><span class="index">03</span></div>
+  <div class="entry"><time>13:00</time><div><b>CSE 3110</b><small>Database Systems</small></div><span class="index">04</span></div>
+</main>
+<nav class="bottom" aria-label="Primary">
+  <div class="nav"><b>▤</b>Campus</div>
+  <div class="nav active"><b>◷</b>My day</div>
+  <div class="nav"><b>⌖</b>Live campus</div>
+</nav>
+</body>
+</html>

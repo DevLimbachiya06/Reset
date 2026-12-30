@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Circulation Register</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:390px;height:844px;overflow:hidden;background:#f3f7f5;color:#123a35;font:15px/1.4 "Avenir Next","Segoe UI",sans-serif}main{height:100%;padding:env(safe-area-inset-top) 20px 96px}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 25px}.brand{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.date{font-size:12px;color:#57706b}.title{font-size:27px;line-height:1.08;letter-spacing:-.04em;margin:0 0 8px}.lede{margin:0;color:#57706b;font-size:14px}.register{margin-top:24px;padding-top:16px;border-top:2px solid #123a35}.register-head{display:flex;justify-content:space-between;align-items:baseline;color:#57706b;font-size:12px;text-transform:uppercase;letter-spacing:.08em}.register-head strong{color:#123a35;font-size:14px}.entry{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;min-height:76px;border-bottom:1px solid #ccd9d4}.time{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}.course{font-size:13px;font-weight:700}.course small{display:block;color:#57706b;font-size:12px;font-weight:400}.status{border:1px solid #17836f;border-radius:4px;padding:3px 7px;color:#116c5c;font-size:11px;font-weight:700}.break{min-height:57px;background:#e4efea;margin:0 -8px;padding:10px 8px;border-bottom:1px solid #ccd9d4}.break .course{color:#116c5c}.bottom{position:absolute;bottom:0;left:0;width:390px;display:grid;grid-template-columns:repeat(3,1fr);padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #ccd9d4}.nav{min-height:48px;display:grid;place-items:center;color:#657b75;font-size:12px}.nav.active{color:#123a35;font-weight:700}.nav b{font-size:17px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand">Campus Reset</div><div class="date">YOUR PLAN · TODAY</div></div>
+  <h1 class="title">The day, in order.</h1>
+  <p class="lede">Classes and the time between them, all in one register.</p>
+  <section class="register" aria-label="Sample class and break register">
+    <div class="register-head"><span>Daily register</span><strong>5 classes</strong></div>
+    <div class="entry"><time class="time">09:00</time><div class="course">CSE 3101<small>Operating Systems · Auditorium A</small></div><span class="status">CLASS</span></div>
+    <div class="entry"><time class="time">10:00</time><div class="course">CSE 3104<small>Computer Networks · Room 302</small></div><span class="status">CLASS</span></div>
+    <div class="entry"><time class="time">11:00</time><div class="course">MAT 3102<small>Probability and Statistics</small></div><span class="status">CLASS</span></div>
+    <div class="entry break"><time class="time">12:00</time><div class="course">60 minutes available<small>Meal-length break</small></div><span class="status">OPEN</span></div>
+    <div class="entry"><time class="time">13:00</time><div class="course">CSE 3110<small>Database Systems · Auditorium A</small></div><span class="status">CLASS</span></div>
+  </section>
+</main>
+<nav class="bottom" aria-label="Primary">
+  <div class="nav active"><b>≡</b>Schedule</div>
+  <div class="nav"><b>◷</b>My day</div>
+  <div class="nav"><b>⌖</b>Campus</div>
+</nav>
+</body>
+</html>

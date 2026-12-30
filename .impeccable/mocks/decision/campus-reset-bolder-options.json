@@ -1,0 +1,127 @@
+{
+  "title": "Choose the bolder visual direction",
+  "question": "You asked for a bolder hand. The roll leads with an Emigre bitmap type specimen, fused with the student timetable. Choose it, take an alternate, use the familiar mobile planner, or ask for another hand.",
+  "options": [
+    {
+      "id": "emigre-bitmap-schedule",
+      "kind": "assigned",
+      "catalogId": "emigre-bitmap-specimen",
+      "label": "Emigre Bitmap Schedule",
+      "kicker": "THE ROLL",
+      "lineage": "Emigre bitmap type specimens",
+      "thesis": "A student's time becomes a crisp, high-contrast schedule whose display type is built from visible pixels.",
+      "palette": ["#F7F9FA", "#101215", "#D2FF42"],
+      "materials": ["newsprint white", "rich black", "one synthetic chartreuse accent"],
+      "viewport": "Standard mobile navigation and real class rows stay familiar; a pixel-built next-class time owns the first glance, while ordinary sans text keeps details readable.",
+      "risk": "The bitmap treatment can damage small text if it escapes the display layer; all instructions and schedule details stay in a clean workhorse face.",
+      "raised": [
+        {
+          "from": "pop-culture-shelf-streaming-title-card-wall",
+          "raise": "Reveal supporting class details in place on selection, never in a disconnected modal."
+        },
+        {
+          "from": "notation-diagram-systems-labanotation",
+          "raise": "Keep durations and overlaps quantitatively honest in the timeline."
+        }
+      ],
+      "html": ".impeccable/mocks/decision/emigre-bitmap-schedule.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "boarding-pass-agenda",
+      "kind": "challenger",
+      "catalogId": "vernacular-ephemera-boarding-pass-and-gate-board",
+      "label": "Boarding Pass Agenda",
+      "verdict": "competitive",
+      "lineage": "Segmented boarding passes and live departure boards",
+      "thesis": "The next class reads like a concise pass; the rest of the day stays ordered by start time.",
+      "palette": ["#F6F7F5", "#131919", "#FF6A52"],
+      "materials": ["flat neutral panels", "fixed time columns", "alert color only for changes"],
+      "viewport": "The next class occupies a segmented, readable pass; below it, a stable agenda orders classes and break windows without inventing gate changes.",
+      "case": "Strong student fit and timetable clarity; the flight-change story is weaker because the app has no live class-update feed.",
+      "risk": "Boarding language could imply live campus schedule updates that are not available.",
+      "html": ".impeccable/mocks/decision/boarding-pass-agenda.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "crouwel-grid-agenda",
+      "kind": "challenger",
+      "catalogId": "crouwel-grid-specimen",
+      "label": "Crouwel Grid Agenda",
+      "verdict": "competitive",
+      "lineage": "Wim Crouwel's grid-built type specimens",
+      "thesis": "A visible modular grid makes time, class identity, and status line up with poster-like confidence.",
+      "palette": ["#F7F8F9", "#111316", "#1C62F4"],
+      "materials": ["white ground", "construction-grid rules", "one saturated blue plane"],
+      "viewport": "A conventional phone agenda uses whole-column alignment; one oversized grid-built heading leads while touch controls remain standard and comfortably sized.",
+      "case": "Its alignment serves timetable scanning; the visible grid and monumental letterforms may cost clarity on a narrow phone.",
+      "risk": "Grid lines and display lettering can compete with content unless restricted to the header and alignment cues.",
+      "html": ".impeccable/mocks/decision/crouwel-grid-agenda.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "darkroom-conflict-record",
+      "kind": "challenger",
+      "catalogId": "operate-b-exposure-record-zone-sheets",
+      "label": "Darkroom Conflict Record",
+      "verdict": "competitive",
+      "lineage": "Darkroom exposure records and registration overlays",
+      "thesis": "Real room clashes become a legible overlap state, not just another warning label.",
+      "palette": ["#F7F8F8", "#1A2228", "#CE4B8E"],
+      "materials": ["layered neutral sheets", "cross-hatched conflict state", "magenta reserved for filtration, not status"],
+      "viewport": "The timetable remains an ordinary agenda; a precise cross-hatch marks overlapping room bookings and a distinct, readable label names each conflict.",
+      "case": "Strongly clarifies the app's real clash analysis and preserves non-color cues; it does not carry break planning as naturally.",
+      "risk": "The darkroom source is an unfamiliar instrument world and can make a student utility feel like technical software.",
+      "html": ".impeccable/mocks/decision/darkroom-conflict-record.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "streaming-title-wall",
+      "kind": "challenger",
+      "catalogId": "pop-culture-shelf-streaming-title-card-wall",
+      "label": "Streaming Title Wall",
+      "verdict": "declined",
+      "lineage": "Streaming-service rows of expanding title cards",
+      "thesis": "Classes and facilities become large selectable poster tiles.",
+      "palette": ["#101215", "#FFFFFF", "#D2FF42"],
+      "materials": ["dark ground", "full-bleed image tiles", "focused tile expansion"],
+      "viewport": "A standard agenda stays primary; class details can reveal inline without poster artwork or horizontally scrolling tile rows.",
+      "risk": "The app has no poster assets, and an entertainment wall obscures the dense schedule students need.",
+      "kept": "Reveal supporting details inside the selected item rather than opening a detached modal."
+    },
+    {
+      "id": "labanotation-time-score",
+      "kind": "challenger",
+      "catalogId": "notation-diagram-systems-labanotation",
+      "label": "Labanotation Time Score",
+      "verdict": "declined",
+      "lineage": "Laban movement notation scores",
+      "thesis": "Time runs vertically through a score where duration and simultaneous activity have exact shapes.",
+      "palette": ["#FFFFFF", "#101215", "#E6E9EB"],
+      "materials": ["black notation blocks", "measured duration", "a pale band for the current time"],
+      "viewport": "A regular agenda shows exact class duration and time overlaps; the dance-score staff itself is not used as navigation.",
+      "risk": "Students do not read dance notation, and vertical time flow reverses familiar schedule scanning.",
+      "kept": "Represent durations and simultaneous overlaps precisely, with text labels alongside the visual state."
+    }
+  ],
+  "reroll": {
+    "registers": ["safer", "bolder"]
+  },
+  "buildPath": {
+    "value": "code"
+  },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The familiar mobile planner",
+    "lineage": "Standard mobile timetable and campus utility",
+    "thesis": "Use familiar mobile patterns so students can find their schedule and actions immediately.",
+    "palette": ["#F5F6F8", "#FFFFFF", "#111827", "#1D4ED8"],
+    "materials": ["clear neutral surfaces", "hairline dividers", "one purposeful accent"],
+    "viewport": "Next class first, followed by break information and a plain timetable; keep the three destinations in the bottom navigation.",
+    "risk": "It is intentionally familiar and may feel less distinctive.",
+    "html": ".impeccable/mocks/decision/bolder-canon-planner.html",
+    "htmlFrame": "390x844"
+  },
+  "steer": true
+}

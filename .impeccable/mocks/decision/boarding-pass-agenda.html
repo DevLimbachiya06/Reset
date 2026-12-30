@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boarding Pass Agenda</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:390px;height:844px;overflow:hidden;background:#f6f7f5;color:#131919;font:15px/1.4 "Avenir Next","Segoe UI",sans-serif}main{padding:env(safe-area-inset-top) 20px 98px}.top{display:flex;justify-content:space-between;padding:18px 0 24px;border-bottom:1px solid #d6dcda}.brand{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.status{font-size:11px;color:#596361}.title{font-size:28px;line-height:1.08;letter-spacing:-.04em;margin:22px 0 7px}.sub{font-size:14px;color:#596361;margin:0}.pass{margin-top:22px;background:#fff;border:1px solid #d6dcda;border-radius:12px;overflow:hidden}.pass-head{padding:12px 16px;background:#131919;color:#fff;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.1em;text-transform:uppercase}.pass-body{padding:16px}.pass-code{font-size:11px;color:#596361;letter-spacing:.1em}.course{font-size:20px;font-weight:700;letter-spacing:-.03em;margin:3px 0}.time{font-size:14px;font-variant-numeric:tabular-nums;font-weight:700;color:#131919}.pass-foot{display:flex;justify-content:space-between;border-top:1px dashed #aeb8b4;padding:12px 16px;font-size:12px;color:#596361}.pass-foot b{color:#131919}.section{display:flex;justify-content:space-between;margin:22px 0 6px;font-size:12px;color:#596361;text-transform:uppercase;letter-spacing:.08em}.entry{display:grid;grid-template-columns:58px 1fr;gap:10px;padding:13px 0;border-bottom:1px solid #d6dcda}.entry time{font-size:12px;font-variant-numeric:tabular-nums;color:#596361}.entry b{font-size:14px}.entry small{display:block;font-size:12px;color:#596361}.bottom{position:absolute;bottom:0;width:390px;display:grid;grid-template-columns:repeat(3,1fr);padding:9px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #d6dcda}.nav{min-height:48px;display:grid;place-items:center;color:#596361;font-size:12px}.nav.active{color:#131919;font-weight:700}.nav b{font-size:17px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand">Campus Reset</div><div class="status">ON-DEVICE PLAN</div></div>
+  <h1 class="title">Up next</h1>
+  <p class="sub">One clear pass for the next class. Your agenda stays below.</p>
+  <section class="pass" aria-label="Next class">
+    <div class="pass-head"><span>Next class</span><span>Sample plan</span></div>
+    <div class="pass-body">
+      <div class="pass-code">CSE 3101 · 01</div>
+      <div class="course">Operating Systems</div>
+      <div class="time">09:00 — 10:00</div>
+    </div>
+    <div class="pass-foot"><span>ROOM</span><b>Auditorium A</b><span>LECTURE</span></div>
+  </section>
+  <div class="section"><strong>Coming up</strong><span>3 entries</span></div>
+  <div class="entry"><time>10:00</time><div><b>CSE 3104</b><small>Computer Networks · Room 302</small></div></div>
+  <div class="entry"><time>11:00</time><div><b>MAT 3102</b><small>Probability and Statistics</small></div></div>
+  <div class="entry"><time>12:00</time><div><b>Open window</b><small>60 minutes · meal length</small></div></div>
+</main>
+<nav class="bottom" aria-label="Primary">
+  <div class="nav"><b>▤</b>Campus</div>
+  <div class="nav active"><b>◷</b>My day</div>
+  <div class="nav"><b>⌖</b>Live campus</div>
+</nav>
+</body>
+</html>

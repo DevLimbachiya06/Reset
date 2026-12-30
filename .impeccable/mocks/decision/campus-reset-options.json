@@ -1,0 +1,150 @@
+{
+  "title": "Choose the app’s visual direction",
+  "question": "The roll assigned The Campus Circulation Register. Choose it, pick the student day planner, take the campus-wayfinding alternate, choose the category standard, or ask for another hand.",
+  "options": [
+    {
+      "id": "campus-circulation-register",
+      "kind": "assigned",
+      "label": "The Campus Circulation Register",
+      "kicker": "THE ROLL",
+      "lineage": "Library circulation slips and accession registers",
+      "thesis": "A student's day reads as a running record of commitments and time given back.",
+      "palette": ["#F3F7F5", "#FFFFFF", "#123A35", "#17836F"],
+      "materials": ["cool white stock", "inked index rules", "one mint register mark"],
+      "viewport": "Today's date and next class lead; class rows and open break rows share one calm time register, with the bottom navigation always in thumb reach.",
+      "risk": "The record can feel archival unless the next useful action leads the page.",
+      "raised": [
+        {
+          "from": "ikeda-datamatics",
+          "raise": "Keep high contrast and compact numeric columns without using barcode decoration."
+        },
+        {
+          "from": "vernacular-ephemera-cassette-j-card",
+          "raise": "Keep time blocks bounded and easy to scan, without splitting the day into artificial halves."
+        }
+      ],
+      "html": ".impeccable/mocks/decision/campus-circulation-register.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "student-day-planner",
+      "kind": "pick",
+      "label": "The Student Day Planner",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "A student's own pocket time-block planner",
+      "thesis": "One clear agenda connects the next class, the free interval, and a useful next action.",
+      "palette": ["#F2F5F8", "#FFFFFF", "#142B40", "#245DD8"],
+      "materials": ["cool paper ground", "quiet blue time track", "orange reserved for alerts"],
+      "viewport": "A concise day header, the next class and room, a break suggestion, then the remaining agenda; a three-destination bottom bar stays reachable.",
+      "risk": "The most familiar direction, so the interface must earn distinction through precise hierarchy and touch craft.",
+      "html": ".impeccable/mocks/decision/student-day-planner.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "campus-course-wayfinding",
+      "kind": "challenger",
+      "catalogId": "notation-diagram-systems-orienteering-map",
+      "label": "Campus Course Wayfinding",
+      "verdict": "competitive",
+      "lineage": "Orienteering maps and their symbol legends",
+      "thesis": "A student's sequence of classes and reset stops becomes a clear, color-coded itinerary.",
+      "palette": ["#F3F6F1", "#17352E", "#398164", "#C59633"],
+      "materials": ["contour-like time rules", "a single route line", "plain numbered stop labels"],
+      "viewport": "Class and break entries stay in a normal agenda; one thin route line links them in time order, never claiming physical room-to-room directions.",
+      "case": "Strong campus identity and a memorable sequence; weaker clarity because the app has no campus map or walking-time data.",
+      "risk": "If the route reads as geography instead of time, it promises location guidance the product does not have.",
+      "html": ".impeccable/mocks/decision/campus-course-wayfinding.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "data-sublime-field",
+      "kind": "challenger",
+      "catalogId": "ikeda-datamatics",
+      "label": "Data Sublime Field",
+      "verdict": "declined",
+      "lineage": "Ryoji Ikeda's data installations",
+      "thesis": "The schedule becomes a high-contrast field of compressed numerical time data.",
+      "palette": ["#000000", "#FFFFFF"],
+      "materials": ["hairline bars", "monospace numerals", "frame inversion"],
+      "viewport": "Standard schedule rows stay readable; the source's monochrome contrast informs data hierarchy rather than replacing labels with a field of bars.",
+      "risk": "Data density and high-frequency motion would obscure a student's next action.",
+      "kept": "Use crisp contrast, aligned numbers, and no decoration that competes with the schedule."
+    },
+    {
+      "id": "botanical-folio",
+      "kind": "challenger",
+      "catalogId": "editorial-sequence-montage-botanical-folio-season",
+      "label": "Botanical Folio",
+      "verdict": "declined",
+      "lineage": "Registered botanical plates",
+      "thesis": "The day is shown as a sequence of distinct stages and measured changes.",
+      "palette": ["#F3F7F5", "#243D32", "#5D8E62", "#B44545"],
+      "materials": ["fixed-scale comparisons", "fine plate rules", "restrained state color"],
+      "viewport": "Occupancy and schedule states compare on one scale, while a normal agenda and standard navigation keep the product operational.",
+      "risk": "A botanical metaphor does not match the student's practical, time-sensitive task.",
+      "kept": "Keep comparison scales consistent when showing occupancy forecasts."
+    },
+    {
+      "id": "character-goods-catalog",
+      "kind": "challenger",
+      "catalogId": "pop-culture-shelf-character-goods-catalog",
+      "label": "Character Goods Catalog",
+      "verdict": "declined",
+      "lineage": "Ranked character-goods catalogs",
+      "thesis": "Facilities and classes appear as a responsive catalog of distinct, selectable entries.",
+      "palette": ["#F3F6F8", "#17334A", "#60B7A1", "#E0AA43"],
+      "materials": ["whole-cell selection", "a compact roster", "clear selected state"],
+      "viewport": "Facilities may use a compact list with occupancy and selection; classes remain an agenda, not a grid of mascot cards.",
+      "risk": "A playful roster distracts from schedule clarity and the app's practical campus use.",
+      "kept": "Use unmistakable selected and checked states, with full-size touch targets."
+    },
+    {
+      "id": "metro-typographic-tiles",
+      "kind": "challenger",
+      "catalogId": "digital-design-canon-metro-typographic-tiles",
+      "label": "Metro Typographic Tiles",
+      "verdict": "declined",
+      "lineage": "Early metro typographic tile interfaces",
+      "thesis": "Large type and flat color fields turn each app area into a distinct mobile destination.",
+      "palette": ["#0B0F12", "#FFFFFF", "#19A7A1", "#F06B45"],
+      "materials": ["oversized typography", "flat color fields", "strict tile grid"],
+      "viewport": "Use conventional bottom navigation and a legible time agenda; a single restrained large label may anchor each destination.",
+      "risk": "Panoramic tiles and saturated color compete with timetable scanning and add unnecessary motion.",
+      "kept": "Let each destination have a clear, distinct title and direct navigation."
+    },
+    {
+      "id": "cassette-j-card",
+      "kind": "challenger",
+      "catalogId": "vernacular-ephemera-cassette-j-card",
+      "label": "Cassette J-Card",
+      "verdict": "declined",
+      "lineage": "Handwritten cassette inlay track lists",
+      "thesis": "Time entries become a carefully measured sequence that fits a finite day.",
+      "palette": ["#F3F7F5", "#193B36", "#17836F", "#B86C37"],
+      "materials": ["ruled time rows", "right-aligned durations", "two-part list"],
+      "viewport": "A single, continuous day timeline shows start, end, and duration with standard controls.",
+      "risk": "A side-A/side-B structure invents a split the student's day does not have.",
+      "kept": "Use right-aligned durations and respect the real day boundary."
+    }
+  ],
+  "reroll": {
+    "registers": ["safer", "bolder"]
+  },
+  "buildPath": {
+    "value": "code"
+  },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The familiar mobile planner",
+    "lineage": "Standard mobile timetable and campus utility",
+    "thesis": "Use familiar mobile patterns so students can find their schedule and actions immediately.",
+    "palette": ["#F5F6F8", "#FFFFFF", "#111827", "#1D4ED8"],
+    "materials": ["clear neutral surfaces", "hairline dividers", "one purposeful accent"],
+    "viewport": "Next class first, followed by break information and a plain timetable; keep the three destinations in the bottom navigation.",
+    "risk": "It is intentionally familiar and may feel less distinctive.",
+    "html": ".impeccable/mocks/decision/familiar-mobile-planner.html",
+    "htmlFrame": "390x844"
+  },
+  "steer": true
+}

@@ -105,11 +105,13 @@ export function analyzeCampus(sessions, rooms) {
       continue;
     }
     if (room.type !== typeOf(s)) typeMismatch.push(s.id);
-    const ratio = s.headcount / room.capacity;
-    fillSum += ratio;
-    fillCount++;
-    if (s.headcount > room.capacity) overCapacity.push(s.id);
-    else if (ratio < UNDER_USED_BELOW) underUsed.push(s.id);
+    if (Number.isFinite(s.headcount)) {
+      const ratio = s.headcount / room.capacity;
+      fillSum += ratio;
+      fillCount++;
+      if (s.headcount > room.capacity) overCapacity.push(s.id);
+      else if (ratio < UNDER_USED_BELOW) underUsed.push(s.id);
+    }
   }
 
   return {
@@ -136,20 +138,27 @@ export function assignRooms(sessions, rooms) {
   const result = new Map();
   const undersized = [];
   const unplaced = [];
+  const unknownEnrollment = [];
 
   const busy = (roomId, start, end) =>
     placed.some((p) => p.roomId === roomId && overlaps(p.start, p.end, start, end));
 
   for (const s of sortByStart(sessions)) {
     const free = rooms.filter((r) => r.type === typeOf(s) && !busy(r.id, s.start, s.end));
-    const fitting = free
-      .filter((r) => r.capacity >= s.headcount)
-      .sort((a, b) => a.capacity - b.capacity || a.id.localeCompare(b.id));
+    let chosen;
+    if (!Number.isFinite(s.headcount)) {
+      chosen = free.find((r) => r.id === s.roomId);
+      if (!chosen) unknownEnrollment.push(s.id);
+    } else {
+      const fitting = free
+        .filter((r) => r.capacity >= s.headcount)
+        .sort((a, b) => a.capacity - b.capacity || a.id.localeCompare(b.id));
 
-    let chosen = fitting.find((r) => r.id === s.roomId) ?? fitting[0];
-    if (!chosen && free.length) {
-      chosen = [...free].sort((a, b) => b.capacity - a.capacity || a.id.localeCompare(b.id))[0];
-      undersized.push(s.id);
+      chosen = fitting.find((r) => r.id === s.roomId) ?? fitting[0];
+      if (!chosen && free.length) {
+        chosen = [...free].sort((a, b) => b.capacity - a.capacity || a.id.localeCompare(b.id))[0];
+        undersized.push(s.id);
+      }
     }
     if (!chosen) {
       unplaced.push(s.id);
@@ -169,6 +178,7 @@ export function assignRooms(sessions, rooms) {
     changes,
     undersized,
     unplaced,
+    unknownEnrollment,
   };
 }
 
@@ -181,6 +191,7 @@ function findRoom(session, start, end, current, rooms) {
   const others = [...current.values()].filter((o) => o.id !== session.id && o.roomId);
   const ok = (r) =>
     r.type === type &&
+    Number.isFinite(session.headcount) &&
     r.capacity >= session.headcount &&
     !others.some((o) => o.roomId === r.id && overlaps(o.start, o.end, start, end));
 
@@ -261,9 +272,13 @@ export function optimizeDay(mySessions, campusSessions, rooms, options = {}) {
         if (!rest.ok) {
           unresolved.push({ id: s.id, reason: `moving it would push ${codeFor(rest.blockedBy, list)} past its limit` });
         } else {
-          const room = findRoom(trial, trial.start, trial.end, current, rooms);
-          if (!room) unresolved.push({ id: s.id, reason: 'no free room of the right type at the new time' });
-          else next = { ...trial, roomId: room.id };
+          if (!Number.isFinite(trial.headcount)) {
+            unresolved.push({ id: s.id, reason: 'enrollment is unknown, so a safe room fit cannot be checked' });
+          } else {
+            const room = findRoom(trial, trial.start, trial.end, current, rooms);
+            if (!room) unresolved.push({ id: s.id, reason: 'no free room of the right type at the new time' });
+            else next = { ...trial, roomId: room.id };
+          }
         }
       }
     }

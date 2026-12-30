@@ -3,8 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Timetable analysis, break optimisation and live campus availability for students with back-to-back classes.">
-  <title>Campus Reset Planner</title>
+  <meta name="theme-color" content="#f2f5f8">
+  <meta name="description" content="Plan your classes, find time to reset, and check campus facilities. Your timetable stays on this device.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/app.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/app.svg">
+  <title>Campus Reset</title>
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/js/app.js" defer></script>
 </head>
@@ -12,22 +16,32 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site">
-    <div class="brand">
-      <span class="mark" aria-hidden="true">CR</span>
-      <div>
-        <h1>Campus Reset Planner</h1>
-        <p class="muted small">Timetables, free time and live campus availability</p>
-      </div>
+    <a class="brand" href="#myday" aria-label="Campus Reset, Today">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M3 3h26v26H3zM3 11h26M11 3v26M3 20h26" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="m20 3 9 9" fill="none" stroke="var(--accent)" stroke-width="3"/>
+      </svg>
+      <span class="brand-copy">
+        <span class="brand-name">Campus Reset</span>
+        <span class="brand-caption">Student day planner</span>
+      </span>
+    </a>
+    <nav class="tabs tabs-desktop" id="tabs" aria-label="Main"></nav>
+    <div class="header-tools">
+      <p class="connection" id="connection" role="status" aria-live="polite">Checking offline access</p>
+      <button class="icon-button" type="button" data-action="theme" aria-label="Change colour theme"></button>
     </div>
-    <nav class="tabs" id="tabs" aria-label="Main"></nav>
-    <button class="btn" type="button" data-action="theme">Theme</button>
   </header>
 
   <main id="main" tabindex="-1">
-    <noscript><p class="notice">This app needs JavaScript to run.</p></noscript>
+    <noscript><p class="notice">Campus Reset needs JavaScript to work. Enable it in your browser and reload.</p></noscript>
   </main>
 
-  <input id="csv-input" type="file" accept=".csv,text/csv" hidden>
+  <div class="action-dock" id="action-dock"></div>
+  <nav class="bottom-nav" id="bottom-tabs" aria-label="Main"></nav>
+  <input id="schedule-file" class="visually-hidden" type="file"
+    accept=".csv,text/csv,.pdf,application/pdf,.docx,.doc,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword"
+    tabindex="-1" aria-hidden="true">
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

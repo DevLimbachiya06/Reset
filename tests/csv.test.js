@@ -34,3 +34,14 @@ test('import rejects a file missing required columns', () => {
   assert.equal(result.sessions.length, 0);
   assert.match(result.errors[0], /Missing column/);
 });
+
+test('import preserves blank enrollment counts as unknown for round-tripping document schedules', () => {
+  const result = sessionsFromCsv(
+    'code,title,start,end,headcount,room,type\nCSE 3101,Operating Systems,09:00,10:00,,Auditorium A,lecture',
+    ROOMS,
+  );
+
+  assert.equal(result.sessions[0].headcount, null);
+  assert.equal(result.sessions[0].roomName, 'Auditorium A');
+  assert.ok(result.warnings.some((warning) => warning.includes('capacity checks are unavailable')));
+});

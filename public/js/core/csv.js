@@ -79,8 +79,11 @@ export function sessionsFromCsv(text, rooms) {
       const end = parseTime(get('end'));
       if (end <= start) throw new Error('the end time must be after the start time');
 
-      const headcount = Number(get('headcount'));
-      if (!Number.isInteger(headcount) || headcount < 0) throw new Error('headcount must be a whole number');
+      const headcountValue = get('headcount');
+      const headcount = headcountValue === '' ? null : Number(headcountValue);
+      if (headcount !== null && (!Number.isInteger(headcount) || headcount < 0)) {
+        throw new Error('headcount must be a whole number');
+      }
 
       const type = (get('type') || 'lecture').toLowerCase();
       if (!TYPES.includes(type)) throw new Error(`type must be lecture or lab, not "${type}"`);
@@ -88,6 +91,7 @@ export function sessionsFromCsv(text, rooms) {
       const roomName = get('room');
       const room = rooms.find((x) => x.name.toLowerCase() === roomName.toLowerCase());
       if (!room) warnings.push(`Line ${line}: room "${roomName}" is not in the room list, so the class is unassigned.`);
+      if (headcount === null) warnings.push(`Line ${line}: enrollment count is blank, so capacity checks are unavailable.`);
 
       const flexible = !['no', 'false', 'fixed'].includes(get('flexible').toLowerCase());
       sessions.push({
@@ -98,6 +102,7 @@ export function sessionsFromCsv(text, rooms) {
         end,
         headcount,
         roomId: room?.id ?? null,
+        roomName,
         type,
         flexible,
       });
